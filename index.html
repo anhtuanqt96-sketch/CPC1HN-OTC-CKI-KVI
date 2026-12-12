@@ -1460,11 +1460,12 @@ details.kpi-emp-details:nth-of-type(3n) .kpi-emp-summary{ background:linear-grad
   const EXCLUDED_NAMES = ['nguyễn hồng sơn', 'đinh nguyễn bình nguyên', 'nguyễn văn nghĩa'];
   // Chỉ tính 6 người của team OTC-CKI-KVI (Sheet nguồn chung chứa cả nhân sự các nhóm khác — lọc bỏ hết, kể cả
   // người mới thêm vào Sheet). Muốn thêm/bớt người trong team: sửa danh sách TEAM_NAMES (viết thường, đủ dấu).
-  const TEAM_NAMES = ['mai anh tuấn', 'dương trung hiếu', 'đỗ hoàng vũ', 'hồ thị tố uyên', 'lý nhật trinh', 'nguyễn đức tú', 'trần minh tân'];
+  const TEAM_NAMES = ['mai anh tuấn', 'dương trung hiếu', 'đỗ hoàng vũ', 'hồ thị tố uyên', 'lý nhật trinh', 'nguyễn đức tú', 'trần minh tân', 'hoàng minh quân'];
   // Dương Trung Hiếu đã nghỉ/chuyển: ĐƠN HÀNG của Hiếu vẫn giữ trong dữ liệu để cộng vào doanh số tổng team, nhưng Hiếu
   // không còn hiện như một nhân viên (danh sách, đăng nhập, KPI). Đỗ Hoàng Vũ (mã NV 020578) thay vị trí của Hiếu.
-  const HIDDEN_PEOPLE = ['dương trung hiếu'];
-  const REPLACEMENT_PEOPLE = ['Đỗ Hoàng Vũ'];
+  // Nguyễn Đức Tú đã nghỉ việc (12/2026): ẩn khỏi danh sách nhân viên, đơn cũ vẫn tính vào tổng team. Hoàng Minh Quân (020667) thay thế.
+  const HIDDEN_PEOPLE = ['dương trung hiếu', 'nguyễn đức tú'];
+  const REPLACEMENT_PEOPLE = ['Đỗ Hoàng Vũ', 'Hoàng Minh Quân'];
   const PERSON_REPLACE_FROM = 'dương trung hiếu', PERSON_REPLACE_TO = 'Đỗ Hoàng Vũ', PERSON_REPLACE_CODE = '020578';
   function isHiddenPerson(n){ return HIDDEN_PEOPLE.includes((n||'').toString().normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ')); }
   function withReplacementPeople(list){ return dedupeNames([...(list||[]).filter(n => !isHiddenPerson(n)), ...REPLACEMENT_PEOPLE]); }
