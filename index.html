@@ -7105,7 +7105,7 @@ Nếu câu trả lời là KHÔNG → phải phân tích sâu hơn. Mục tiêu 
   // rồi gọi loadFromGoogleSheet() luôn — không cần bấm "Tải dữ liệu" mỗi lần mở lại trang.
   try{
     const savedUrl = localStorage.getItem(LAST_SHEET_URL_KEY);
-    if(savedUrl && savedUrl.indexOf('1ep_BaU8kV2KODNGAh0MrsQEywPwQk3qGbbXRpfmpsh4') === -1) document.getElementById('gsheetUrl').value = savedUrl; // bỏ qua link Sheet cũ đã lưu trong trình duyệt, dùng Sheet nguồn mới
+    if(savedUrl && savedUrl.indexOf('1ep_BaU8kV2KODNGAh0MrsQEywPwQk3qGbbXRpfmpsh4') === -1 && savedUrl.indexOf('1S9zBa-JXbawGeDS4Zhe8VoU8yaDxHzR3HfN4W74_yfk') === -1) document.getElementById('gsheetUrl').value = savedUrl; // bỏ qua link Sheet cũ đã lưu trong trình duyệt, dùng Sheet nguồn mới
   }catch(e){}
   try{
     const savedAsmName = localStorage.getItem(ASM_NAME_KEY);
